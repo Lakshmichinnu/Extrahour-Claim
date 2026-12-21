@@ -1,0 +1,21 @@
+[
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Validate",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2026-12-18 11:59:13.670291",
+  "module": "overtime",
+  "name": "Compensatory 2 per month limit",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "Leave Application",
+  "script": "MAX_COMP_LEAVES = 2\nCOMP_LEAVE_TYPE = \"Compensatory Off\"\nCOUNTED_STATES = [\"Applied\", \"Approved\"]   # add any other workflow states that should count\n\nif doc.leave_type == COMP_LEAVE_TYPE and doc.workflow_state in COUNTED_STATES:\n    month_start = frappe.utils.get_first_day(doc.from_date)\n    month_end = frappe.utils.get_last_day(doc.from_date)\n\n    # Block applications that cross into another month\n    if frappe.utils.getdate(doc.to_date) > month_end:\n        frappe.throw(\"Compensatory leave cannot span two months. Please apply separately for each month.\")\n\n    existing = frappe.get_all(\n        \"Leave Application\",\n        filters={\n            \"employee\": doc.employee,\n            \"leave_type\": COMP_LEAVE_TYPE,\n            \"docstatus\": [\"<\", 2],\n            \"workflow_state\": [\"in\", COUNTED_STATES],\n            \"from_date\": [\"between\", [month_start, month_end]],\n            \"name\": [\"!=\", doc.name],\n        },\n        fields=[\"total_leave_days\"],\n    )\n\n    used = 0\n    for row in existing:\n        used = used + row.total_leave_days\n\n    if used + doc.total_leave_days > MAX_COMP_LEAVES:\n        frappe.throw(\n            \"You can only take \" + str(MAX_COMP_LEAVES) + \" compensatory leaves in a month. \"\n            + \"Already used/pending this month: \" + str(used)\n            + \". This application: \" + str(doc.total_leave_days) + \".\"\n        )",
+  "script_type": "DocType Event"
+ }
+]

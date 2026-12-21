@@ -227,3 +227,16 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+fixtures = [
+    {"dt": "Custom Field", "filters": [["module", "=", "Overtime"]]},
+    {"dt": "Property Setter", "filters": [["module", "=", "Overtime"]]},
+    {"dt": "Client Script", "filters": [["module", "=", "Overtime"]]},
+    {"dt": "Server Script", "filters": [["module", "=", "Overtime"]]},
+    {"dt": "Workflow", "filters": [["document_type", "in",
+        ["Extra hour Claim", "Extra Hour Outstation Duty"]]]},
+    {"dt": "Workflow State", "filters": [["name", "in",
+        ["Draft", "Applied", "Approved", "Rejected", "Cancelled"]]]},
+    {"dt": "Workflow Action Master", "filters": [["name", "in",
+        ["Apply", "Approve", "Reject", "Cancel"]]]},
+]

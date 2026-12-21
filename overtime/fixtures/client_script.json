@@ -1,0 +1,13 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Extra Hour Outstation Duty",
+  "enabled": 0,
+  "modified": "2026-12-10 20:54:19.625744",
+  "module": "overtime",
+  "name": "hour min only on time field",
+  "script": "\nfrappe.ui.form.on(\"Extra Hour Outstation Duty\", {\n    validate: function(frm) {\n\n        const time_fields = [\"from_time\", \"to_time\"];\n\n        time_fields.forEach(function(field) {\n\n            let value = frm.doc[field];\n\n            if (value) {\n                // Retain hours and minutes, set seconds to zero\n                let match = String(value).match(/^(\\d{1,2}:\\d{2})/);\n\n                if (match) {\n                    let new_time = match[1] + \":00\";\n\n                    if (value !== new_time) {\n                        frm.set_value(field, new_time);\n                    }\n                }\n            }\n        });\n\n    }\n});\n",
+  "view": "Form"
+ }
+]

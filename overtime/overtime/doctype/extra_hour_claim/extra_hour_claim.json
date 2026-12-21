@@ -1,0 +1,260 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-06 11:28:01.026775",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_aucb",
+  "naming_series",
+  "employee",
+  "employee_name",
+  "department",
+  "designation",
+  "column_break_lrqc",
+  "claim_month",
+  "month",
+  "year",
+  "leave_type",
+  "fetch_days",
+  "leave_approver",
+  "progress_section",
+  "progress_html",
+  "eligible_hours",
+  "section_break_negb",
+  "days",
+  "section_break_pkzy",
+  "total_minutes",
+  "total_hours",
+  "opening_minutes",
+  "available_minutes",
+  "column_break_pubc",
+  "comp_offs_earned",
+  "already_granted_this_month",
+  "comp_offs_to_allocate",
+  "used_minutes",
+  "carry_forward_minutes",
+  "leave_allocation",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_aucb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Extra hour Claim",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "HR-EHC-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_lrqc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department",
+   "read_only": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Month",
+   "options": "January\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember",
+   "read_only": 1
+  },
+  {
+   "fieldname": "claim_month",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Claim Month",
+   "reqd": 1
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Year",
+   "read_only": 1
+  },
+  {
+   "default": "Compensatory Off",
+   "fieldname": "leave_type",
+   "fieldtype": "Link",
+   "label": "Leave Type",
+   "options": "Leave Type",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.compensate_leave_approver",
+   "fieldname": "leave_approver",
+   "fieldtype": "Data",
+   "label": "Leave Approver",
+   "read_only": 1
+  },
+  {
+   "fieldname": "progress_section",
+   "fieldtype": "Section Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "progress_html",
+   "fieldtype": "HTML",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "section_break_negb",
+   "fieldtype": "Section Break",
+   "label": "Eligible Overtime Days"
+  },
+  {
+   "fieldname": "days",
+   "fieldtype": "Table",
+   "label": "Days",
+   "options": "Comp Off Claim Day"
+  },
+  {
+   "fieldname": "section_break_pkzy",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "total_minutes",
+   "fieldtype": "Int",
+   "label": "Total Selected Minutes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_hours",
+   "fieldtype": "Data",
+   "label": "Total Selected Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "opening_minutes",
+   "fieldtype": "Int",
+   "label": "Opening Balance (min)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "available_minutes",
+   "fieldtype": "Int",
+   "label": "Total Available (min)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_pubc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "comp_offs_earned",
+   "fieldtype": "Int",
+   "label": "Comp Offs Earned"
+  },
+  {
+   "fieldname": "already_granted_this_month",
+   "fieldtype": "Float",
+   "label": "Already Granted This Month",
+   "read_only": 1
+  },
+  {
+   "fieldname": "comp_offs_to_allocate",
+   "fieldtype": "Float",
+   "label": "Comp Offs to Allocate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "used_minutes",
+   "fieldtype": "Int",
+   "label": "Used for Comp Off (min)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "carry_forward_minutes",
+   "fieldtype": "Int",
+   "label": "Carried Forward (min)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "leave_allocation",
+   "fieldtype": "Link",
+   "label": "Leave Allocation",
+   "no_copy": 1,
+   "options": "Leave Allocation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "eligible_hours",
+   "fieldtype": "Data",
+   "label": "Total Eligible Hours"
+  },
+  {
+   "fieldname": "fetch_days",
+   "fieldtype": "Button",
+   "label": "Fetch Eligible Days"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-18 10:22:25.833820",
+ "modified_by": "Administrator",
+ "module": "overtime",
+ "name": "Extra hour Claim",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

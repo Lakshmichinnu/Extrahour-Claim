@@ -1,0 +1,164 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-08 12:41:34.655962",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_rnjj",
+  "amended_from",
+  "naming_series",
+  "employee",
+  "employee_name",
+  "department",
+  "column_break_otjt",
+  "date",
+  "from_time",
+  "to_time",
+  "extra_minutes",
+  "extra_hours",
+  "total_minutes",
+  "total_hours",
+  "section_break_mxhh",
+  "place__location",
+  "purpose",
+  "leave_approver"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_rnjj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Outstation Duty",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "HR-ODR-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department"
+  },
+  {
+   "fieldname": "column_break_otjt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date of Duty"
+  },
+  {
+   "fieldname": "from_time",
+   "fieldtype": "Time",
+   "label": "Start Time"
+  },
+  {
+   "fieldname": "to_time",
+   "fieldtype": "Time",
+   "label": "End Time"
+  },
+  {
+   "fieldname": "total_hours",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Total Duration",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_mxhh",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "place__location",
+   "fieldtype": "Data",
+   "label": "Place / Location"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Small Text",
+   "label": "Purpose of Visit"
+  },
+  {
+   "fetch_from": "employee.leave_approver",
+   "fieldname": "leave_approver",
+   "fieldtype": "Data",
+   "label": "Leave Approver",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_minutes",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Duration (min)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "extra_minutes",
+   "fieldtype": "Int",
+   "label": "Extra Time (min)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "extra_hours",
+   "fieldtype": "Data",
+   "label": "Extra Time",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 15:36:34.343230",
+ "modified_by": "Administrator",
+ "module": "overtime",
+ "name": "Extra Hour Outstation Duty",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
