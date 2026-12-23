@@ -229,10 +229,10 @@ app_license = "mit"
 
 
 fixtures = [
-    {"dt": "Custom Field", "filters": [["module", "=", "Overtime"]]},
-    {"dt": "Property Setter", "filters": [["module", "=", "Overtime"]]},
-    {"dt": "Client Script", "filters": [["module", "=", "Overtime"]]},
-    {"dt": "Server Script", "filters": [["module", "=", "Overtime"]]},
+    {"dt": "Custom Field", "filters": [["module", "=", "overtime"]]},
+    {"dt": "Property Setter", "filters": [["module", "=", "overtime"]]},
+    {"dt": "Client Script", "filters": [["module", "=", "overtime"]]},
+    {"dt": "Server Script", "filters": [["module", "=", "overtime"]]},
     {"dt": "Workflow", "filters": [["document_type", "in",
         ["Extra hour Claim", "Extra Hour Outstation Duty"]]]},
     {"dt": "Workflow State", "filters": [["name", "in",

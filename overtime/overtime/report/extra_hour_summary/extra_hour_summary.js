@@ -19,7 +19,25 @@ frappe.query_reports['Extra Hour Summary'] = {
     },
     // { fieldname: 'company', label: __('Company'), fieldtype: 'Link', options: 'Company' },
     // { fieldname: 'department', label: __('Department'), fieldtype: 'Link', options: 'Department' },
-    { fieldname: 'employee', label: __('Employee'), fieldtype: 'Link', options: 'Employee' }
+    {
+      fieldname: 'employee', label: __('Employee'), fieldtype: 'Link', options: 'Employee',
+      // fill the name from the selected employee ID, then reload the report
+      on_change(report) {
+        const employee = report.get_filter_value('employee');
+        const set_name = name => report.get_filter('employee_name').set_input(name || '');
+
+        if (!employee) {
+          set_name('');
+          report.refresh();
+          return;
+        }
+        frappe.db.get_value('Employee', employee, 'employee_name').then(r => {
+          set_name(r.message && r.message.employee_name);
+          report.refresh();
+        });
+      }
+    },
+    { fieldname: 'employee_name', label: __('Employee Name'), fieldtype: 'Data', read_only: 1 }
   ],
 
   // add every year that has a claim (including a next year) to the Year list
