@@ -36,7 +36,7 @@
    "hidden": 1,
    "label": "Amended From",
    "no_copy": 1,
-   "options": "Outstation Duty",
+   "options": "Extra Hour Outstation Duty",
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
